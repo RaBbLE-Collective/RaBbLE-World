@@ -51,11 +51,9 @@ five pages (`os.html`, `account.html`, `summon.html`) also load `RaBbLE-unified.
 | `world/os.html` | RaBbLE-OS developer-preview surface | — |
 | `world/account.html` | Account settings surface | — |
 | `world/summon.html` | Summoning Ceremony — invite/onboarding | — |
-| `world/RaBbLE-Catalog.html` | Atlas — live catalog of Aether classes + NeBuLA elements/effects (inline `<style>`, no dedicated page CSS) | — |
 | `world/js/RaBbLE-config.js` | Flip point — sCoRE/Aether/NeBuLA base URLs | all 5 pages |
 | `world/js/RaBbLE-aether.js` | Real Aether CDN loader + failure-banner monitor | all 5 pages |
 | `world/js/RaBbLE-nebula-loader.js` | NeBuLA loader (CDN release in production, `dev-serve.sh` locally) | index, catalog |
-| `world/js/RaBbLE-pages.js` | Page registry (`window.RaBbLE_PAGES`) | account, summon, catalog |
 | `world/js/RaBbLE-curator.js` | Entity-as-curator engine (face conversation surface) | index only |
 | `world/js/RaBbLE-curator-transmissions.js` | Curator scripted voice / authored transmissions | index only |
 | `world/js/RaBbLE-face.js` | Face runtime — presence ping, atmosphere mounts, entity state, conversation + ambient whispers | index only |
@@ -82,7 +80,7 @@ five pages (`os.html`, `account.html`, `summon.html`) also load `RaBbLE-unified.
 | Aether CDN integration (all pages) | **Done** — real loader, failure banner verified |
 | NeBuLA delivery | **Live but unresolved** — vendored IIFE bundle in-repo since S190, not CDN; config flip point is dead code (open decision, audit §2.3) |
 | `<rabble-entity>` owned by NeBuLA | **Done** — element defined in bundle |
-| RaBbLE-Catalog (Atlas) | **Done** — live design-system catalog page |
+| RaBbLE-Catalog (Atlas) | Merged into `RaBbLE-NeBuLA/gallery/` (S358) |
 | Account / Summon surfaces | **Done** — on `.rc-*` (`RaBbLE-unified.css`) compatibility layer |
 | `.rc-*` retirement | **Not started** — 95 `--rc-*` tokens / 78 `.rc-` selectors still load-bearing on 3 live pages |
 | World JS/CSS orphan sweep (7 JS + 3 CSS files) | **Not started** — deferred cleanup, see audit SP-3 |

@@ -231,7 +231,7 @@ html, body {
 
 /* ── Tinted-glass panel mixin (apply to .rc-panel) ───────────────────────── */
 /* Aether atmospheric treatment: no flat border — a conic gradient ring is
- * drawn in RaBbLE-panels.css via ::before (mask-composite technique). Rounder
+ * drawn via ::before (mask-composite technique). Rounder
  * radius + soft dual-accent glow give panels their liminal, floating quality. */
 .rc-panel {
   position: relative;
@@ -295,7 +295,7 @@ html, body {
 }
 
 /* Flowing pill border ring comes from Aether .rabble-border-harmony
- * (applied in RaBbLE-ui.js button factory + movements.js makeBtn/CTA).
+ * (RC1 button factories, retired S358).
  * World defines only the pill shape, fill, and text colour. */
 
 .rc-btn:hover {
