@@ -24,9 +24,7 @@ RaBbLE-World is the public-facing web presence and entity chat surface for the C
 **`world/css/`**
 | Path | What |
 |---|---|
-| `world/css/RaBbLE-theme.css` | Shared identity layer — palette vars, typography, overlays |
 | `world/css/RaBbLE-face.css` | The face: beat panels, voice, dock (structure only) |
-| `world/css/RaBbLE-unified.css` | RC1 surface: design tokens + base layout (Aether tokens only) |
 | `world/css/RaBbLE-os.css` | OS developer preview install guide layout |
 
 **`world/js/`**
@@ -64,7 +62,7 @@ bash ../RaBbLE-Grimoire/spells/end-session.sh <feature-slug> "<note>"
 
 ## Rules
 
-- **Colors:** use CSS vars from `rabble-theme.css` only — never raw hex values
+- **Colors:** use Aether tokens (`--rabble-*`) only; check with `python3 ../RaBbLE-Grimoire/spells/design-lint.py World` — never raw hex values
 - **Brand name casing:** `RaBbLE`, `NeBuLA`, `sCoRE`, `ScRiBbLE` — always exact mixed case, never uppercase. Any `--font-hero` element containing a brand name must have `text-transform: none` to prevent inheriting an uppercase nav/label parent. Full rule: `../RaBbLE-Grimoire/RaBbLE-Aether/RaBbLE-Aether-Design-Guide.md § Brand Name Casing`.
 - **No bundler, no framework.** Files are opened directly in a browser.
 - **No backend logic here.** Chat routing and intent handling belong in RaBbLE-sCoRE.
@@ -74,7 +72,7 @@ bash ../RaBbLE-Grimoire/spells/end-session.sh <feature-slug> "<note>"
 
 1. `CONTEXT.md` — current state and active tracks
 2. `../RaBbLE-Grimoire/RaBbLE-World/RaBbLE-World-Architecture.md` — layer stack, module map
-3. `rabble-theme.css` — before touching any CSS or visual elements
+3. `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Design-System.md` — before touching any CSS or visual elements
 4. For Collective context → `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Collective.md`
 
 ## Visual Verification (on RaBbLE-OS)

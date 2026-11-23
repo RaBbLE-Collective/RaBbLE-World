@@ -14,38 +14,32 @@
   <title>RaBbLE-OS · Developer Preview</title>
   <script src="js/RaBbLE-config.js"></script>
   <script src="js/RaBbLE-aether.js"></script>
-  <link rel="stylesheet" href="css/RaBbLE-theme.css">
-  <link rel="stylesheet" href="css/RaBbLE-unified.css">
   <link rel="stylesheet" href="css/RaBbLE-os.css">
 </head>
-<body class="os-entry" data-page-id="os">
+<body data-page-id="os">
 
-  <canvas id="bgCanvas"></canvas>
   <div class="rabble-scanlines"></div>
   <div class="rabble-vignette"></div>
-  <div class="rabble-chromatic"></div>
 
-  <div id="root">
+  <div class="os-page">
 
-    <a class="os-backnav" href="/?wake=1">← back to RaBbLE</a>
+    <a href="/?wake=1">← back to RaBbLE</a>
 
     <header class="os-header">
-      <a class="os-wordmark" href="/?wake=1">joinrabble.world</a>
-      <h1 class="os-header-title">RaBbLE-OS</h1>
-      <span class="os-header-warning">⚠ Developer Preview · enter at your own risk</span>
+      <a class="rabble-eyebrow" href="/?wake=1">joinrabble.world</a>
+      <h1 class="rabble-brand-flow">RaBbLE-OS</h1>
+      <span class="rabble-tag rabble-tag-yellow">Developer Preview · enter at your own risk</span>
     </header>
 
     <main class="os-content">
 
-      <section class="os-section">
-        <div class="os-section-label">◈ what it is</div>
-        <div class="os-panel">
-          <p>RaBbLE-OS is a sovereign substrate: a Fedora 43 / Hyprland daily driver built for
+      <section class="rabble-panel os-section">
+        <h2 class="rabble-section-header">what it is</h2>
+        <p>RaBbLE-OS is a sovereign substrate: a Fedora 43 / Hyprland daily driver built for
           tiling-WM-literate users who want to run the full RaBbLE loop locally, offline-capable.</p>
           <p>The cloud is an extension. The OS is where RaBbLE is sovereign. The machine goes
           dark; the loop keeps running.</p>
-        </div>
-        <ul class="os-spec-list">
+        <ul>
           <li>Fedora 43 base, rolling, minimal footprint</li>
           <li>Hyprland (Wayland): tiling compositor, keyboard-driven</li>
           <li>x86_64: generic VM-verified. ProArt P16 is documented but not the target bar.</li>
@@ -53,55 +47,47 @@
         </ul>
       </section>
 
-      <section class="os-section">
-        <div class="os-section-label">◈ what Developer Preview means</div>
-        <div class="os-panel">
-          <p>This is not a polished release. It is a working substrate that installs and runs,
+      <section class="rabble-panel os-section">
+        <h2 class="rabble-section-header">what Developer Preview means</h2>
+        <p>This is not a polished release. It is a working substrate that installs and runs,
           daily-survivable for a Linux and tiling-WM-literate user. Rough edges are documented
           below. Do not install this on hardware you cannot afford to reinstall.</p>
-        </div>
       </section>
 
-      <section class="os-section">
-        <div class="os-section-label">◈ install path</div>
-        <div class="os-panel">
-          <p>RaBbLE-OS ships as a netinstall ISO + Kickstart. The bootstrap spell clones the
+      <section class="rabble-panel os-section">
+        <h2 class="rabble-section-header">install path</h2>
+        <p>RaBbLE-OS ships as a netinstall ISO + Kickstart. The bootstrap spell clones the
           full Collective on first boot.</p>
+        <div>
+          <div class="rabble-field-label">1 · bootstrap the Collective (clones all members)</div>
+          <pre class="rabble-terminal">curl -fsSL https://joinrabble.world/setup.sh | bash</pre>
         </div>
         <div>
-          <div class="os-code-label">1 · bootstrap the Collective (clones all members)</div>
-          <pre class="os-code">curl -fsSL https://joinrabble.world/setup.sh | bash</pre>
-        </div>
-        <div>
-          <div class="os-code-label">2 · Fedora netinstall: download the minimal ISO</div>
-          <pre class="os-code">https://fedoraproject.org/en/server/download/
+          <div class="rabble-field-label">2 · Fedora netinstall: download the minimal ISO</div>
+          <pre class="rabble-terminal">https://fedoraproject.org/en/server/download/
 # Select: Netinstall, x86_64</pre>
         </div>
         <div>
-          <div class="os-code-label">3 · point the installer at the Kickstart</div>
-          <pre class="os-code"># Boot the ISO, press Tab / e on the GRUB entry, append:
+          <div class="rabble-field-label">3 · point the installer at the Kickstart</div>
+          <pre class="rabble-terminal"># Boot the ISO, press Tab / e on the GRUB entry, append:
 inst.ks=https://joinrabble.world/RaBbLE-OS.ks</pre>
         </div>
-        <div class="os-panel">
-          <p>The Kickstart runs %post, clones the Collective, and calls Bootstrap.sh. Ansible
+        <p>The Kickstart runs %post, clones the Collective, and calls Bootstrap.sh. Ansible
           then applies the full package manifest and dotfiles. First full run takes 15–30 min
           depending on your connection.</p>
-        </div>
       </section>
 
-      <section class="os-section">
-        <div class="os-section-label">◈ recovery path</div>
-        <div class="os-panel">
-          <p>If the system fails to boot to Hyprland, F2 at GRUB drops to a recovery shell.
-          The mechanism is <code style="font-family:var(--rc-font-mono);color:var(--rc-accent-c)">SYSTEMD_SULOGIN_FORCE</code>: no root password required,
+      <section class="rabble-panel os-section">
+        <h2 class="rabble-section-header">recovery path</h2>
+        <p>If the system fails to boot to Hyprland, F2 at GRUB drops to a recovery shell.
+          The mechanism is <code>SYSTEMD_SULOGIN_FORCE</code>: no root password required,
           just press Enter. From there you can inspect logs, reinstall packages, or rerun
           Bootstrap.sh.</p>
-        </div>
       </section>
 
-      <section class="os-section">
-        <div class="os-section-label">◈ known rough edges · deferred to Episode 2 (Exodus)</div>
-        <ul class="os-deferred-list">
+      <section class="rabble-panel os-section">
+        <h2 class="rabble-section-header">known rough edges · deferred to Episode 2 (Exodus)</h2>
+        <ul>
           <li>Dolphin / Kate theming: KDE apps partially themed; some icon labels dim on first login (requires logout/login)</li>
           <li>NVIDIA track: untested; generic x86_64 target is AMD/Intel only</li>
           <li>asusctl / XDNA2 hardware polish: ProArt P16-specific, not the generic bar</li>
@@ -111,29 +97,25 @@ inst.ks=https://joinrabble.world/RaBbLE-OS.ks</pre>
         </ul>
       </section>
 
-      <section class="os-section">
-        <div class="os-section-label">◈ what comes next</div>
-        <div class="os-panel">
-          <p>RaBbLE-OS leaves Developer Preview in Episode 2 (Exodus), when the Pair forms and
+      <section class="rabble-panel os-section">
+        <h2 class="rabble-section-header">what comes next</h2>
+        <p>RaBbLE-OS leaves Developer Preview in Episode 2 (Exodus), when the Pair forms and
           the Personal Cosmos architecture is in place. The OS becomes the local-first surface
           for persistent memory and ambient behavioral learning.</p>
           <p>For now: it runs. The loop is local. That's the honest beginning.</p>
-        </div>
       </section>
 
-      <a class="os-back-cta" href="/?wake=1">← back to RaBbLE</a>
+      <a class="rabble-btn" href="/?wake=1">← back to RaBbLE</a>
 
     </main>
 
-    <footer class="os-footer">
+    <footer class="rabble-mono-label os-footer">
       RaBbLE-OS · Episode 1 · Genesis · v0.0.0.1<br>
       Sovereign Accord license, source-available, free to clone and self-host.<br>
       <a href="https://github.com/RaBbLE-Collective/RaBbLE-OS" target="_blank" rel="noopener">github.com/RaBbLE-Collective/RaBbLE-OS</a>
     </footer>
 
   </div>
-
-  <script src="js/RaBbLE-os-page.js"></script>
 
 </body>
 </html>

@@ -24,7 +24,7 @@
     banner.setAttribute('role', 'alert');
     banner.style.cssText = 'position:fixed;bottom:0;left:0;right:0;z-index:9999;padding:5px 14px;' +
       'text-align:center;background:rgba(224,92,111,0.12);border-top:1px solid rgba(224,92,111,0.45);' +
-      'color:#e05c6f;font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase';
+      'color:#e05c6f;font-family:"Share Tech Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase'; // design-lint: ok, shown when Aether failed to load
     banner.textContent = '⚠ nebula failed — the entity is absent · ' + url;
     document.body.appendChild(banner);
   });

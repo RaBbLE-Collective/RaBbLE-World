@@ -16,7 +16,7 @@ A static web presence: 5 live pages (landing/liminal, OS developer preview, acco
 ## What Good Looks Like
 
 - Aether CDN provides all visual identity — page CSS is layout-only
-- No hex values in page CSS — all color references go through `RaBbLE-theme.css` vars
+- No hex values in page CSS — every colour is an Aether token (`design-lint.py` checks)
 - The entity renders through NeBuLA — `<rabble-entity>` is defined in the NeBuLA bundle, not in World
 - Architecture and heavy docs live in Grimoire, not in this repo
 
@@ -24,7 +24,7 @@ A static web presence: 5 live pages (landing/liminal, OS developer preview, acco
 
 - Visual rules (colors, glows, animations) in page CSS — those belong in Aether
 - Duplicating Aether component classes in page CSS
-- Raw hex values anywhere except `RaBbLE-theme.css` fallbacks
+- Raw hex values
 - Framework creep — this is intentionally static
 
 ## Script + CSS Loading Order (as actually shipped)
@@ -39,9 +39,7 @@ failure banner on 404 or missing vars) → `RaBbLE-nebula-loader.js` (writes a p
 `dev-serve.sh`. The vendored copy `world/js/RaBbLE-NeBuLA.js` (S190 to S323) is retired. If the CDN
 fails, the face still works without the entity (`RaBbLE-face.js` checks `entity.boot`).
 
-Per-page CSS is layout-only and loads after `RaBbLE-theme.css` (an Aether alias bridge). Three of
-five pages (`os.html`, `account.html`, `summon.html`) also load `RaBbLE-unified.css`, the legacy
-`.rc-*` compatibility layer — still load-bearing, not yet retired.
+Per-page CSS is layout-only and uses Aether tokens directly. The `RaBbLE-theme.css` alias bridge and the legacy `RaBbLE-unified.css` were removed in S358.
 
 ## Structure (what's actually loaded, verified against the 5 live pages)
 
@@ -59,8 +57,6 @@ five pages (`os.html`, `account.html`, `summon.html`) also load `RaBbLE-unified.
 | `world/js/RaBbLE-face.js` | Face runtime — presence ping, atmosphere mounts, entity state, conversation + ambient whispers | index only |
 | `world/js/RaBbLE-account.js` | Account page logic | account only |
 | `world/js/RaBbLE-summon.js` | Summon ceremony page logic | summon only |
-| `world/css/RaBbLE-theme.css` | Aether alias bridge | index, os, account, summon (not catalog) |
-| `world/css/RaBbLE-unified.css` | Legacy `.rc-*` compatibility layer — still load-bearing | os, account, summon |
 | `world/css/RaBbLE-face.css` | Face layout — one-viewport grid, voice column, ask row | index only |
 | `world/css/RaBbLE-os.css` | OS developer-preview layout | os only |
 | `world/css/RaBbLE-account.css` | Account page layout | account only |
@@ -81,7 +77,7 @@ five pages (`os.html`, `account.html`, `summon.html`) also load `RaBbLE-unified.
 | NeBuLA delivery | **Live but unresolved** — vendored IIFE bundle in-repo since S190, not CDN; config flip point is dead code (open decision, audit §2.3) |
 | `<rabble-entity>` owned by NeBuLA | **Done** — element defined in bundle |
 | RaBbLE-Catalog (Atlas) | Merged into `RaBbLE-NeBuLA/gallery/` (S358) |
-| Account / Summon surfaces | **Done** — on `.rc-*` (`RaBbLE-unified.css`) compatibility layer |
+| Account / Summon surfaces | **Done** — on Aether classes |
 | `.rc-*` retirement | **Not started** — 95 `--rc-*` tokens / 78 `.rc-` selectors still load-bearing on 3 live pages |
 | World JS/CSS orphan sweep (7 JS + 3 CSS files) | **Not started** — deferred cleanup, see audit SP-3 |
 | Production deploy | joinrabble.world — Cloudflare Workers, `wrangler.jsonc` serves full repo |
@@ -92,5 +88,5 @@ five pages (`os.html`, `account.html`, `summon.html`) also load `RaBbLE-unified.
 1. This file — you are here
 2. `AGENT.md` — rules and full workspace map (file-by-file table)
 3. `../RaBbLE-Grimoire/RaBbLE-World/RaBbLE-World-Architecture.md` — layer stack, CSS rules
-4. `world/css/RaBbLE-theme.css` — alias bridge (read before touching any CSS)
+4. `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Design-System.md` — read before touching any CSS
 5. For Collective context → `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Collective.md`
