@@ -16,7 +16,7 @@
 
 | Role | Hex | Description |
 |---|---|---|
-| **Hot Magenta** | `#ff2d78` | Primary neon — borders, highlights, active elements, prompt accent |
+| **Hot Magenta** | `#ff2d9b` | Primary neon — borders, highlights, active elements, prompt accent |
 | **Electric Cyan** | `#00f5ff` | Secondary neon — links, git status, info, secondary highlights |
 | **Soft Violet** | `#bf5fff` | Tertiary neon — taglines, decorative elements, mild accents |
 | **Outrun Pink** | `#ff79c6` | Grid/horizon color — untracked files, warnings, soft highlights |
@@ -41,7 +41,7 @@
 
 | Role | Hex | Description |
 |---|---|---|
-| **Error/Urgent** | `#e05c6f` | Errors, destructive actions, critical alerts |
+| **Error/Urgent** | `#d60000` | Errors, destructive actions, critical alerts |
 | **Success** | `#50fa7b` | Success states, clean diff, OK status |
 | **Warning** | `#f1fa8c` | Warnings, staged changes, caution |
 
