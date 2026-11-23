@@ -41,7 +41,7 @@
 
 | Role | Hex | Description |
 |---|---|---|
-| **Error/Urgent** | `#ff2d4d` | Errors, destructive actions, critical alerts |
+| **Error/Urgent** | `#ff2d6a` | Errors, destructive actions, critical alerts |
 | **Success** | `#50fa7b` | Success states, clean diff, OK status |
 | **Warning** | `#f1fa8c` | Warnings, staged changes, caution |
 
