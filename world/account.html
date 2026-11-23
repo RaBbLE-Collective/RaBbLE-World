@@ -16,7 +16,7 @@
     <p class="rabble-eyebrow">Account</p>
     <h1 class="acct-title" id="title">Sign in</h1>
 
-    <section id="signin" class="rabble-card rabble-card-cyan acct-panel">
+    <section id="signin" class="rabble-card acct-panel">
       <div class="rabble-card-title">Sign in</div>
       <form id="signin-form" class="rabble-card-body acct-form">
         <label>Username or email
@@ -25,13 +25,13 @@
         <label>Password
           <input class="rabble-input" id="si-password" name="password" type="password" autocomplete="current-password" required>
         </label>
-        <button class="rabble-btn rabble-btn-cyan" type="submit">Sign in</button>
+        <button class="rabble-btn rabble-btn-primary" type="submit">Sign in</button>
         <p class="acct-msg" id="signin-msg" role="alert"></p>
         <p class="acct-muted">New here? <button class="acct-link" id="to-signup" type="button">Sign up with an invite</button></p>
       </form>
     </section>
 
-    <section id="signup" class="rabble-card rabble-card-violet acct-panel acct-hidden">
+    <section id="signup" class="rabble-card acct-panel acct-hidden">
       <div class="rabble-card-title">Sign up</div>
       <form id="signup-form" class="rabble-card-body acct-form">
         <p class="acct-muted">Sign-up is by invite for now. Paste the code you were sent.</p>
@@ -47,7 +47,7 @@
         <label>Password
           <input class="rabble-input" id="su-password" name="password" type="password" autocomplete="new-password" required>
         </label>
-        <button class="rabble-btn rabble-btn-cyan" type="submit">Create account</button>
+        <button class="rabble-btn rabble-btn-primary" type="submit">Create account</button>
         <p class="acct-msg" id="signup-msg" role="alert"></p>
         <p class="acct-muted">Already have an account? <button class="acct-link" id="to-signin" type="button">Sign in</button></p>
       </form>
@@ -72,7 +72,7 @@
         <rabble-entity id="acctEntity" backend="alive" autonomous="true" dimension="2d" portal-a="cyan" portal-b="magenta"></rabble-entity>
       </div>
 
-      <div class="rabble-card rabble-card-violet acct-panel">
+      <div class="rabble-card acct-panel">
         <div class="rabble-card-title">Talk to RaBbLE</div>
         <div class="rabble-card-body acct-chat">
           <div class="acct-bar">
@@ -84,7 +84,7 @@
           <form id="chat-form" class="acct-chat-form">
             <label class="acct-sr" for="chat-input">Message</label>
             <textarea class="rabble-input" id="chat-input" rows="2" maxlength="4000" placeholder="Say something" required></textarea>
-            <button class="rabble-btn rabble-btn-cyan" id="chat-send" type="submit">Send</button>
+            <button class="rabble-btn rabble-btn-primary" id="chat-send" type="submit">Send</button>
           </form>
         </div>
       </div>
@@ -100,7 +100,7 @@
       </div>
 
       <div role="tabpanel" id="panel-pockets" aria-labelledby="tab-pockets" class="acct-hidden">
-      <div class="rabble-card rabble-accent-green acct-panel" id="pockets">
+      <div class="rabble-card acct-panel" id="pockets">
         <div class="rabble-card-title">My Pockets</div>
         <div class="rabble-card-body acct-pockets">
           <p class="acct-muted" id="pk-count">Loading your Pockets...</p>
@@ -117,7 +117,7 @@
       </div>
 
       <div role="tabpanel" id="panel-captures" aria-labelledby="tab-captures" class="acct-hidden">
-        <div class="rabble-card rabble-card-cyan acct-panel">
+        <div class="rabble-card acct-panel">
           <div class="rabble-card-title">Captures</div>
           <div class="rabble-card-body acct-data">
             <div id="cp-listview" class="acct-data">
@@ -134,8 +134,8 @@
               <p class="acct-muted" id="cp-d-meta"></p>
               <pre class="acct-md" id="cp-d-body" tabindex="0"></pre>
               <div class="acct-key-actions">
-                <button class="rabble-btn rabble-btn-cyan rabble-btn-sm" id="cp-copy" type="button">Copy</button>
-                <button class="rabble-btn rabble-btn-cyan rabble-btn-sm" id="cp-dl" type="button">Download .md</button>
+                <button class="rabble-btn rabble-btn-sm" id="cp-copy" type="button">Copy</button>
+                <button class="rabble-btn rabble-btn-sm" id="cp-dl" type="button">Download .md</button>
                 <button class="rabble-btn rabble-btn-ghost rabble-btn-sm" id="cp-del" type="button">Delete</button>
               </div>
               <p class="acct-msg" id="cp-d-msg" role="status"></p>
@@ -145,7 +145,7 @@
       </div>
 
       <div role="tabpanel" id="panel-conversations" aria-labelledby="tab-conversations" class="acct-hidden">
-        <div class="rabble-card rabble-card-violet acct-panel">
+        <div class="rabble-card acct-panel">
           <div class="rabble-card-title">Conversations</div>
           <div class="rabble-card-body acct-data">
             <div id="cv-listview" class="acct-data">
@@ -172,7 +172,7 @@
       </div>
 
       <div role="tabpanel" id="panel-invites" aria-labelledby="tab-invites" class="acct-hidden">
-        <div class="rabble-card rabble-card-violet acct-panel">
+        <div class="rabble-card acct-panel">
           <div class="rabble-card-title">Mint an invite</div>
           <form id="mint-form" class="rabble-card-body acct-form">
             <label>Who is it for (a note only you see)
@@ -181,7 +181,7 @@
             <label>Good for (days)
               <input class="rabble-input" id="days" type="number" min="1" max="30" value="7">
             </label>
-            <button class="rabble-btn rabble-btn-cyan" type="submit">Mint invite</button>
+            <button class="rabble-btn rabble-btn-primary" type="submit">Mint invite</button>
             <p class="acct-msg" id="mint-msg" role="status"></p>
           </form>
           <div id="fresh" class="acct-hidden acct-fresh">
