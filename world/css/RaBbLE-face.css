@@ -3,7 +3,7 @@
  * Structure and behavior ONLY. Aether owns look and feel via tokens
  * (aliased in RaBbLE-theme.css). No raw hex, no font stacks.
  *
- * One viewport, no scroll. <rabble-entity backend="alive"> fills the page and
+ * One viewport, no scroll. <rabble-entity backend="nimbus"> fills the page and
  * paints the whole scene; World floats its UI over it. The beats are states of
  * the same surface: body[data-beat] shows the panels whose data-beat-panel
  * lists that beat. Boot shows nothing: the entity owns the screen until

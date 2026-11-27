@@ -1,6 +1,6 @@
 /* RaBbLE-face.js — the EP1 face runtime: Arrive → Boot → Meet → Summon → Enter (S235, W2).
  *
- * Drives <rabble-entity backend="alive"> through the NeBuLA contract
+ * Drives <rabble-entity backend="nimbus"> through the NeBuLA contract
  * (HANDOFF-S234 "The contract W2 codes against") and owns the presence chip,
  * the conversation (shared RaBbLE-curator.js engine), the Summon teaser and
  * the beat state (body[data-beat]).
