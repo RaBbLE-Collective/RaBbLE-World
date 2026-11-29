@@ -18,12 +18,12 @@ Next, planned and not started: the portal page (`../RaBbLE-Grimoire/log/plans/Po
 
 ## How a page loads
 
-`RaBbLE-config.js` first: the one place URLs are decided. Then `RaBbLE-aether.js` (injects the stylesheet, shows a banner if it fails), then `RaBbLE-nebula-loader.js` where a page draws. Production pins the CDN releases (`v0.1.1`, set at the S373 release); localhost uses the working trees through `dev-serve.sh`. There is no vendored copy.
+`RaBbLE-config.js` first: the one place URLs are decided. Then `RaBbLE-aether.js` (injects the stylesheet, shows a banner if it fails), then `RaBbLE-nebula-loader.js` where a page draws. Production pins the CDN releases (`v0.1.1-rc.1`, until the v0.1.1 bundles are published to the CDN); localhost uses the working trees through `dev-serve.sh`. There is no vendored copy.
 
 ## Rules of the house
 
 - Page CSS is layout only. A colour, border, font, shadow, `@keyframes` or canvas in a page is a bug: it belongs in Aether or NeBuLA. `python3 ../RaBbLE-Grimoire/spells/design-lint.py --list RaBbLE-World`
-- `backend="nimbus"` since S367 (NeBuLA v0.1.1 pinned); `alive` is only an alias now. The page and the pin move together: v0.1.0 has no `nimbus`.
+- `backend="nimbus"` since S367 (NeBuLA v0.1.1-rc.1 pinned); `alive` is only an alias now. The page and the pin move together: v0.1.0 has no `nimbus`.
 - Never redefine `<rabble-entity>` here. No backend logic here.
 - `main` deploys production: pull request from `new-horizons`, never a direct push.
 

@@ -20,8 +20,8 @@
   // ── Production endpoints — edit these as services move/rename ───────────────
   var PROD_API_URL    = 'https://score.joinrabble.world';             // sCoRE (CF Worker → Render)
   var PROD_POCKET_URL = 'https://pocket.joinrabble.world';            // the Pocket workbench (pair, flash, manage Pockets)
-  var PROD_AETHER_URL = 'https://aether.joinrabble.world/v0.1.1/aether.min.css'; // Aether CDN, v0.1.1 release (S373), bump version on deploy
-  var PROD_NEBULA_URL = 'https://nebula.joinrabble.world/v0.1.1/nebula.iife.js'; // NeBuLA CDN, v0.1.1 release (S373), bump version on deploy
+  var PROD_AETHER_URL = 'https://aether.joinrabble.world/v0.1.1-rc.1/aether.min.css'; // Aether CDN, v0.1.1-rc.1 (v0.1.1 is tagged but not on the CDN yet), bump version on deploy
+  var PROD_NEBULA_URL = 'https://nebula.joinrabble.world/v0.1.1-rc.1/nebula.iife.js'; // NeBuLA CDN, v0.1.1-rc.1 (v0.1.1 is tagged but not on the CDN yet), bump version on deploy
   // Three.js stays external (peer dep) — pinned to the same version WS-A's
   // shared loader uses (RaBbLE-NeBuLA/src/utils/three-loader.js THREE_CDN).
   // No World-owned mirror yet; both envs read the same jsDelivr pin.
