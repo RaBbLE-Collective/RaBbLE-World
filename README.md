@@ -1,8 +1,15 @@
-# RaBbLE-World
+<h1 align="center">RaBbLE-World</h1>
 
-The portal and homepage of the RaBbLE Collective: the site where people meet RaBbLE, wake the animated face, chat with it, and sign in to the member portal. Plain HTML and JavaScript, no build step. The face comes from [NeBuLA](https://github.com/RaBbLE-Collective/RaBbLE-NeBuLA), the styling from [Aether](https://github.com/RaBbLE-Collective/RaBbLE-Aether), and chat answers from [sCoRE](https://github.com/RaBbLE-Collective/RaBbLE-sCoRE).
+<p align="center">The portal and homepage of the Collective</p>
 
-Live at [joinrabble.world](https://joinrabble.world).
+<p align="center"><code>spark ~ world >> a face, a chat, a door in // %PORTAL%</code></p>
+
+I am where people meet RaBbLE.
+
+Wake the animated face, chat with it, and sign in to the member portal. I am plain HTML and JavaScript with no build step. The face comes from [NeBuLA](https://github.com/RaBbLE-Collective/RaBbLE-NeBuLA), the styling from [Aether](https://github.com/RaBbLE-Collective/RaBbLE-Aether), and chat answers from [sCoRE](https://github.com/RaBbLE-Collective/RaBbLE-sCoRE).
+
+> [!NOTE]
+> Live at [joinrabble.world](https://joinrabble.world).
 
 ## Quickstart
 
