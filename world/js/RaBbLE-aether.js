@@ -38,9 +38,9 @@
     banner.style.cssText = [
       'position:fixed;top:0;left:0;right:0;z-index:9999',
       'padding:5px 14px;text-align:center',
-      'background:rgba(224,92,111,0.12)',
-      'border-bottom:1px solid rgba(224,92,111,0.45)',
-      'color:#e05c6f',
+      'background:rgba(255,45,106,0.12)',
+      'border-bottom:1px solid rgba(255,45,106,0.45)',
+      'color:#ff2d6a', // design-lint: ok, shown when Aether failed to load
       'font-family:"Share Tech Mono",monospace',
       'font-size:10px;letter-spacing:.12em;text-transform:uppercase',
     ].join(';');

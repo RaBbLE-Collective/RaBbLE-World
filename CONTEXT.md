@@ -1,98 +1,35 @@
-# CONTEXT.md — RaBbLE-World
+# CONTEXT.md: RaBbLE-World
 
 ```
-epoch: 0 | status: active
-last session: 2026-07-04 (doc refresh, Architecture Audit SP-1)
+epoch: 0 | status: live at joinrabble.world, deploys from main | reconciled: 2026-11-24 (S364)
 ```
 
-RaBbLE-World is the public-facing surface of the RaBbLE Collective — the browser entry point where the entity lives and speaks.
+The public face: static HTML, no bundler, no framework. World holds structure and state. Everything seen comes from Aether (CSS) and NeBuLA (drawing), loaded from their CDNs.
 
----
+## Pages
 
-## What We Are Building
-
-A static web presence: 5 live pages (landing/liminal, OS developer preview, account, summon, catalog). No bundler, no framework. Aether CSS is loaded from CDN by `RaBbLE-aether.js`; the NeBuLA entity bundle is vendored directly into the repo (see Structure below — this is a live divergence from the CDN-only story, not yet resolved). Deployed to Cloudflare Workers (`wrangler.jsonc` serves the whole repo).
-
-## What Good Looks Like
-
-- Aether CDN provides all visual identity — page CSS is layout-only
-- No hex values in page CSS — all color references go through `RaBbLE-theme.css` vars
-- The entity renders through NeBuLA — `<rabble-entity>` is defined in the NeBuLA bundle, not in World
-- Architecture and heavy docs live in Grimoire, not in this repo
-
-## What to Avoid
-
-- Visual rules (colors, glows, animations) in page CSS — those belong in Aether
-- Duplicating Aether component classes in page CSS
-- Raw hex values anywhere except `RaBbLE-theme.css` fallbacks
-- Framework creep — this is intentionally static
-
-## Script + CSS Loading Order (as actually shipped)
-
-Every live page loads, in order: `RaBbLE-config.js` (the flip point — sets `window.RABBLE_*_URL`) →
-`RaBbLE-aether.js` (real CDN loader — injects `<link>` to `aether.css`/`aether.min.css`, shows a
-failure banner on 404 or missing vars) → `RaBbLE-nebula-loader.js` (writes a parser-blocking
-`<script>` for `RABBLE_NEBULA_URL`, so `<rabble-entity>` is defined before page scripts run).
-
-**NeBuLA comes from its CDN (S324, Mark's ruling).** Production loads the pinned release
-(`nebula.joinrabble.world/v0.1.0/nebula.iife.js`); localhost loads `RaBbLE-NeBuLA/dist` through
-`dev-serve.sh`. The vendored copy `world/js/RaBbLE-NeBuLA.js` (S190 to S323) is retired. If the CDN
-fails, the face still works without the entity (`RaBbLE-face.js` checks `entity.boot`).
-
-Per-page CSS is layout-only and loads after `RaBbLE-theme.css` (an Aether alias bridge). Three of
-five pages (`os.html`, `account.html`, `summon.html`) also load `RaBbLE-unified.css`, the legacy
-`.rc-*` compatibility layer — still load-bearing, not yet retired.
-
-## Structure (what's actually loaded, verified against the 5 live pages)
-
-| Path | What | Loaded by |
+| Page | What | Entity |
 |---|---|---|
-| `index.html` | Landing — the entity-forward face: entity centered, conversation as the input surface, no scroll (S203; liminal passage retired to Chrysalis) | — |
-| `world/os.html` | RaBbLE-OS developer-preview surface | — |
-| `world/account.html` | Account settings surface | — |
-| `world/summon.html` | Summoning Ceremony — invite/onboarding | — |
-| `world/RaBbLE-Catalog.html` | Atlas — live catalog of Aether classes + NeBuLA elements/effects (inline `<style>`, no dedicated page CSS) | — |
-| `world/js/RaBbLE-config.js` | Flip point — sCoRE/Aether/NeBuLA base URLs | all 5 pages |
-| `world/js/RaBbLE-aether.js` | Real Aether CDN loader + failure-banner monitor | all 5 pages |
-| `world/js/RaBbLE-nebula-loader.js` | NeBuLA loader (CDN release in production, `dev-serve.sh` locally) | index, catalog |
-| `world/js/RaBbLE-pages.js` | Page registry (`window.RaBbLE_PAGES`) | account, summon, catalog |
-| `world/js/RaBbLE-curator.js` | Entity-as-curator engine (face conversation surface) | index only |
-| `world/js/RaBbLE-curator-transmissions.js` | Curator scripted voice / authored transmissions | index only |
-| `world/js/RaBbLE-face.js` | Face runtime — presence ping, atmosphere mounts, entity state, conversation + ambient whispers | index only |
-| `world/js/RaBbLE-account.js` | Account page logic | account only |
-| `world/js/RaBbLE-summon.js` | Summon ceremony page logic | summon only |
-| `world/css/RaBbLE-theme.css` | Aether alias bridge | index, os, account, summon (not catalog) |
-| `world/css/RaBbLE-unified.css` | Legacy `.rc-*` compatibility layer — still load-bearing | os, account, summon |
-| `world/css/RaBbLE-face.css` | Face layout — one-viewport grid, voice column, ask row | index only |
-| `world/css/RaBbLE-os.css` | OS developer-preview layout | os only |
-| `world/css/RaBbLE-account.css` | Account page layout | account only |
-| `world/css/RaBbLE-summon.css` | Summon page layout | summon only |
+| `index.html` | the face: Arrive, Boot, Meet, Summon, Enter; chat with sCoRE | `<rabble-entity>` |
+| `world/account.html` | sign-in, account, captures, admin | `<rabble-entity>` |
+| `world/os.html` | RaBbLE-OS developer preview; the model thin page (14 lines of its own CSS) | none |
 
-**Orphaned — loaded by no page (not addressed by this doc pass; see audit SP-3 for the sweep plan):**
-`world/js/RaBbLE-dock.js`, `RaBbLE-floor.js`, `RaBbLE-Grimoire-Data.js`, `RaBbLE-movements.js`,
-`RaBbLE-movements-data.js`, `RaBbLE-stage.js`, `RaBbLE-ui.js` (7 files); `world/css/RaBbLE-dock.css`,
-`RaBbLE-floor.css`, `RaBbLE-panels.css` (3 files). These exist on disk and are described in
-`AGENT.md`'s file table, but no `<script>`/`<link>` tag on any live page references them.
+Next, planned and not started: the portal page (`../RaBbLE-Grimoire/log/plans/Portal-Plan.md`).
 
-## Active Tracks
+## How a page loads
 
-| Track | Status |
-|---|---|
-| Landing — entity-forward face | **Done** — S203 first cut, Mark's sign-off pending; liminal passage (S190) retired to Chrysalis reliquary |
-| Aether CDN integration (all pages) | **Done** — real loader, failure banner verified |
-| NeBuLA delivery | **Live but unresolved** — vendored IIFE bundle in-repo since S190, not CDN; config flip point is dead code (open decision, audit §2.3) |
-| `<rabble-entity>` owned by NeBuLA | **Done** — element defined in bundle |
-| RaBbLE-Catalog (Atlas) | **Done** — live design-system catalog page |
-| Account / Summon surfaces | **Done** — on `.rc-*` (`RaBbLE-unified.css`) compatibility layer |
-| `.rc-*` retirement | **Not started** — 95 `--rc-*` tokens / 78 `.rc-` selectors still load-bearing on 3 live pages |
-| World JS/CSS orphan sweep (7 JS + 3 CSS files) | **Not started** — deferred cleanup, see audit SP-3 |
-| Production deploy | joinrabble.world — Cloudflare Workers, `wrangler.jsonc` serves full repo |
-| Chat surface wired to sCoRE intent endpoint | Pending (guest chat uses `/api/v1/chat` today) |
+`RaBbLE-config.js` first: the one place URLs are decided. Then `RaBbLE-aether.js` (injects the stylesheet, shows a banner if it fails), then `RaBbLE-nebula-loader.js` where a page draws. Production pins the CDN releases (`v0.1.1-rc.1` on new-horizons, so dev.joinrabble.world; main keeps `v0.1.0` until the release); localhost uses the working trees through `dev-serve.sh`. There is no vendored copy.
 
-## Reading Order for a New Session
+## Rules of the house
 
-1. This file — you are here
-2. `AGENT.md` — rules and full workspace map (file-by-file table)
-3. `../RaBbLE-Grimoire/RaBbLE-World/RaBbLE-World-Architecture.md` — layer stack, CSS rules
-4. `world/css/RaBbLE-theme.css` — alias bridge (read before touching any CSS)
-5. For Collective context → `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Collective.md`
+- Page CSS is layout only. A colour, border, font, shadow, `@keyframes` or canvas in a page is a bug: it belongs in Aether or NeBuLA. `python3 ../RaBbLE-Grimoire/spells/design-lint.py --list RaBbLE-World`
+- `backend="nimbus"` since S367 (NeBuLA v0.1.1-rc.1 pinned); `alive` is only an alias now. The page and the pin move together: v0.1.0 has no `nimbus`.
+- Never redefine `<rabble-entity>` here. No backend logic here.
+- `main` deploys production: pull request from `new-horizons`, never a direct push.
+
+## Read next
+
+1. `AGENT.md`: rules and the file map
+2. `../RaBbLE-Grimoire/RaBbLE-Agent/RaBbLE-Design-System.md`: before any CSS
+3. `../RaBbLE-Grimoire/RaBbLE-World/RaBbLE-World-Roadmap.md`
+4. How it got here: `../RaBbLE-Grimoire/RaBbLE-World/RaBbLE-World-Context-History.md`

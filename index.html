@@ -6,10 +6,10 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="theme-color" content="#0a0010">
+<meta name="theme-color" content="#0a0010"><!-- design-lint: ok, a meta tag cannot read a token -->
 <title>RaBbLE · a peer, present</title>
 <meta name="description" content="RaBbLE: a peer collaborator that observes, learns, and acts. A behavioral learning engine, not an assistant.">
-<style>html,body{background:#0a0010;margin:0}</style>
+<style>html,body{background:#0a0010;margin:0}</style><!-- design-lint: ok, first paint before Aether loads -->
 <link rel="manifest" href="/manifest.json">
 <link rel="apple-touch-icon" href="/icons/icon-192.png">
 <link rel="icon" type="image/x-icon" href="/icons/favicon.ico">
@@ -20,9 +20,8 @@
 <script src="/world/js/RaBbLE-config.js"></script>
 <script src="/world/js/RaBbLE-aether.js"></script>
 <script src="/world/js/RaBbLE-nebula-loader.js"></script>
+<script src="/world/js/RaBbLE-session.js"></script>
 
-<!-- Shared identity layer -->
-<link rel="stylesheet" href="/world/css/RaBbLE-theme.css">
 <!-- Face structure/behavior only -->
 <link rel="stylesheet" href="/world/css/RaBbLE-face.css">
 </head>
@@ -33,7 +32,7 @@
 <!-- ═══ THE ENTITY — paints the whole scene (field, grid, face) ═══ -->
 <rabble-entity
   id="faceEntity"
-  backend="alive"
+  backend="nimbus"
   autonomous="true"
   dimension="2d"
   portal-a="cyan"
@@ -53,6 +52,7 @@
     <span class="rabble-mono-label" id="faceStateLabel">%DORMANT%</span>
   </div>
   <div class="rabble-statusbar-zone">
+    <a class="rabble-mono-label face-account" id="faceAccount" href="/world/account">sign in</a>
     <span class="rabble-status-pill" id="presencePill">
       <span class="rabble-status-dot offline" id="presenceDot" aria-hidden="true"></span>
       <span id="presenceLabel">signal dark</span>
@@ -74,6 +74,17 @@
 
 <footer class="face-dock" aria-label="Conversation">
   <form class="face-ask" id="faceAsk" data-beat-panel="meet" autocomplete="off">
+    <!-- Guest prompt: shown in place of the conversation once a guest has had two turns (RaBbLE-face.js). -->
+    <!-- GENESIS-COPY: Mark, authored voice. -->
+    <section class="rabble-glass face-sheet face-gate" id="faceGate" aria-label="Sign in to keep talking" hidden>
+      <p class="rabble-mono-label face-sheet-title">◈ sign in to keep talking</p>
+      <p class="face-sheet-copy face-gate-copy" id="faceGateCopy">I can talk with a guest for two turns. Sign in and we go on. A new account needs an invite.</p>
+      <div class="face-gate-actions">
+        <a class="rabble-btn rabble-btn-pill rabble-btn-sm" href="/world/account">sign in</a>
+        <a class="rabble-btn rabble-btn-ghost rabble-btn-pill rabble-btn-sm" href="/world/account?tab=signup">create an account</a>
+      </div>
+    </section>
+    <!-- /GENESIS-COPY -->
     <div class="rabble-askbox">
       <div class="rabble-askbox-input">
         <input type="text" id="faceInput" placeholder="speak, and I will answer" aria-label="Speak to RaBbLE" enterkeyhint="send">
