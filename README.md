@@ -1,79 +1,39 @@
 # RaBbLE-World
 
-**Live:** [joinrabble.world](https://joinrabble.world)
+The website where people meet RaBbLE: an animated face you can wake up and chat with. It is plain HTML and JavaScript, with no build step. The face comes from [RaBbLE-NeBuLA](https://github.com/RaBbLE-Collective/RaBbLE-NeBuLA), the styling from [RaBbLE-Aether](https://github.com/RaBbLE-Collective/RaBbLE-Aether), and chat answers from [RaBbLE-sCoRE](https://github.com/RaBbLE-Collective/RaBbLE-sCoRE).
 
+**Genesis release `0.1.0`** · Live at [joinrabble.world](https://joinrabble.world)
+
+## Quickstart
+
+World is cloned inside the Collective folder, next to Aether and NeBuLA. From the Collective root:
+
+```sh
+bash RaBbLE-Grimoire/spells/dev-serve.sh
 ```
-spark ~ entity >> the substrate speaks // %ENTITY_ONLINE%
-```
 
-Web presence and chat interface for the RaBbLE entity. Static HTML pages — no bundler, no framework, no build step. Open any page directly in a browser.
-
----
-
-## What This Is
-
-RaBbLE-World is the public-facing surface of the RaBbLE Collective. It renders the RaBbLE entity in a browser and provides a chat interface for interacting with it. The entity is the product; the pages are surfaces for it.
-
-This repo is intentionally minimal — a thin presentation layer. Backend coordination lives in RaBbLE-sCoRE. Visual identity and all major documentation live in RaBbLE-Grimoire.
-
----
-
-## Current Version
-
-| Tier | Value |
-|---|---|
-| **Epoch** | 0 — Foundation |
-| **Evolution** | 0 |
-| **Echo** | 0 |
-
-Epoch 0 intent: establish the Collective coordination layer. Define structure, conventions, and philosophy before building. RaBbLE-World is active within this epoch as a working prototype of the entity surface.
-
-See the [Five Es versioning spec](https://github.com/rabble-collective/RaBbLE-Grimoire/blob/main/RaBbLE-Versioning.md) for how RaBbLE tracks versions.
-
----
+Open <http://localhost:8000>. The script builds Aether and NeBuLA and serves them with World, so you see your local changes.
 
 ## Pages
 
-| File | Purpose |
+| Path | What |
 |---|---|
-| `RaBbLE-Boot.html` | Cinematic boot sequence + login surface. Entry point. |
-| `RaBbLE.html` | Main chat surface — entity header, conversation panel, input bar. |
-| `RaBbLE-Docs.html` | Technical documentation viewer. |
-| `index.html` | Redirect to `RaBbLE-Boot.html`. |
+| `index.html` | The face and the chat |
+| `world/os.html` | RaBbLE-OS developer preview |
+| `world/RaBbLE-Catalog.html` | Live catalog of every Aether class and NeBuLA element |
 
----
+## Which versions it loads
 
-## Documentation
+`world/js/RaBbLE-config.js` decides. On `joinrabble.world` it loads the pinned releases, `aether.joinrabble.world/v0.1.0/aether.min.css` and `nebula.joinrabble.world/v0.1.0/nebula.iife.js`. On `localhost` it loads the local builds. Change a pin only after that version is live on its CDN.
 
-All major docs live in **RaBbLE-Grimoire** under the `RaBbLE-World/` subdirectory — not in this repo.
+## Deploying
 
-| Doc | Purpose |
-|---|---|
-| [`RaBbLE-World-README.md`](https://github.com/rabble-collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-README.md) | Full module reference — pages, shared systems, entity API, behavior |
-| [`RaBbLE-World-Architecture.md`](https://github.com/rabble-collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Architecture.md) | System map — module relationships, boot timeline, transition inventory, how to add a surface |
-| [`RaBbLE-World-MAINTAINING.md`](https://github.com/rabble-collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-MAINTAINING.md) | Maintenance map — page ownership, layout rules, safe edit checklist |
-| [`RaBbLE-World-Roadmap.md`](https://github.com/rabble-collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Roadmap.md) | Directional intent — landing page, app launcher, liminal web domain vision |
+A push to `new-horizons` deploys the preview at `dev.joinrabble.world`. A merge into `main`, or a `v*` tag, deploys `joinrabble.world`. `main` only receives release pull requests.
 
-For entity identity, palette, commit style, and the broader Collective — start at [RaBbLE-Grimoire](https://github.com/rabble-collective/RaBbLE-Grimoire).
+## More
 
----
+[Module reference](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-README.md) · [Architecture](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Architecture.md) · [Roadmap](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Roadmap.md)
 
-## Quick Start
+## Licence
 
-```sh
-# No build step. Open directly.
-open RaBbLE-Boot.html
-```
-
-Or serve locally:
-
-```sh
-python3 -m http.server 8080
-# → http://localhost:8080/RaBbLE-Boot.html
-```
-
----
-
-```
-transcribe ~ grimoire >> surfaces live, entity present // %WORLD_ONLINE%
-```
+Source-available under the RaBbLE Sovereign Accord: free for personal use, commercial use by agreement. See [LICENSE](LICENSE).
