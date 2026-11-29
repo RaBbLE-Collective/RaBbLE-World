@@ -3,7 +3,7 @@
  * Structure and behavior ONLY. Aether owns look and feel via tokens
  * (aliased in RaBbLE-theme.css). No raw hex, no font stacks.
  *
- * One viewport, no scroll. <rabble-entity backend="alive"> fills the page and
+ * One viewport, no scroll. <rabble-entity backend="nimbus"> fills the page and
  * paints the whole scene; World floats its UI over it. The beats are states of
  * the same surface: body[data-beat] shows the panels whose data-beat-panel
  * lists that beat. Boot shows nothing: the entity owns the screen until
@@ -23,9 +23,9 @@ body.face {
   overflow: hidden;
   overscroll-behavior: none;
   touch-action: manipulation;     /* no double-tap zoom; pan/scroll still work */
-  background: var(--bg-surface);
-  color: var(--text);
-  font-family: var(--font-ui);
+  background: var(--rabble-bg);
+  color: var(--rabble-text);
+  font-family: var(--rabble-font-ui);
 }
 
 /* ── The entity: host sizes it, the alive stage fills it ── */
@@ -67,7 +67,23 @@ body[data-beat="enter"]  [data-beat-panel~="enter"] {
   transition: opacity .7s ease;
 }
 body[data-beat="boot"] .face-statusbar { opacity: 0; pointer-events: none; }
-.face-dim { color: var(--text-dim); }
+.face-dim { color: var(--rabble-muted); }
+/* Account control: "sign in", or the member's name, top right beside the presence pill */
+.face-account {
+  color: var(--rabble-muted);
+  text-decoration: none;
+  white-space: nowrap;
+  max-width: 14ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  transition: color .3s ease;
+}
+.face-account:hover,
+.face-account:focus-visible,
+.face-account.is-member { color: var(--rabble-cyan); }
+.face-account.is-member { text-transform: none; }   /* a username keeps its own case */
+.face-account:focus-visible { outline: 1px solid var(--rabble-cyan); outline-offset: 4px; }
+body[data-beat="arrive"] .face-account { pointer-events: auto; }  /* the bar ignores taps on Arrive so any tap wakes; this link still works */
 body[data-beat="arrive"] .face-statusbar { pointer-events: none; }  /* a tap anywhere wakes */
 
 /* ── Beat 1 · Arrive ── */
@@ -88,7 +104,7 @@ body[data-beat="arrive"] .face-statusbar { pointer-events: none; }  /* a tap any
 }
 .face-arrive-line { margin: 0; }
 .face-arrive { cursor: pointer; }
-.face-wake-hint:focus-visible { outline: 1px solid var(--cyan); outline-offset: 6px; }
+.face-wake-hint:focus-visible { outline: 1px solid var(--rabble-cyan); outline-offset: 6px; }
 .face-wake-hint { letter-spacing: .2em; margin-top: .6rem; }
 .face-brand { text-transform: none; }
 
@@ -130,22 +146,22 @@ body:not([data-beat="meet"]) .face-voice { opacity: 0; pointer-events: none; }
   width: 100%;
   min-width: 0;
   padding: 0 .25rem;
-  font-family: var(--font-mono);
+  font-family: var(--rabble-font-mono);
   font-size: .95rem;
   line-height: 1.55;
   text-align: center;
   overflow-wrap: anywhere;
   text-wrap: pretty;
-  color: var(--text);
-  text-shadow: 0 0 4px var(--bg), 0 0 10px var(--bg), 0 0 18px var(--bg);
+  color: var(--rabble-text);
+  text-shadow: 0 0 4px var(--rabble-bg), 0 0 10px var(--rabble-bg), 0 0 18px var(--rabble-bg);
   transform-origin: 50% 100%;
   transform: translateZ(calc(var(--d) * -120px)) rotateX(calc(var(--d) * 10deg));
   opacity: calc(1 - var(--d) * .8);
   will-change: transform, opacity;
 }
-.face-voice-line.is-entity  { text-shadow: 0 0 4px var(--bg), 0 0 10px var(--bg), 0 0 18px var(--violet); }
-.face-voice-line.is-user    { color: var(--text-dim); font-size: .78rem; }
-.face-voice-line.is-whisper { color: var(--text-dim); font-size: .85rem; }
+.face-voice-line.is-entity  { text-shadow: 0 0 4px var(--rabble-bg), 0 0 10px var(--rabble-bg), 0 0 18px var(--rabble-violet); }
+.face-voice-line.is-user    { color: var(--rabble-muted); font-size: .78rem; }
+.face-voice-line.is-whisper { color: var(--rabble-muted); font-size: .85rem; }
 
 /* ── The dock: ask / summon / enter share one slot at the bottom ── */
 .face-dock {
@@ -166,7 +182,13 @@ body:not([data-beat="meet"]) .face-voice { opacity: 0; pointer-events: none; }
   width: min(100%, 64ch);
 }
 .face-nav { grid-row: 2; }
-.face-ask { margin: 0; }
+.face-ask { margin: 0; display: grid; gap: .6rem; }
+/* Guest prompt: a face sheet that sits above the (disabled) ask box once a guest's two turns are spent */
+.face-gate[hidden] { display: none; }
+.face-gate-copy { text-wrap: balance; }
+.face-gate-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.face-gate-actions .rabble-btn { text-decoration: none; }
+.face-ask .rabble-btn:disabled { opacity: .45; cursor: not-allowed; }
 /* iOS zooms the page on focus when an input is under 16px, and never zooms back out */
 body.face .rabble-askbox-input input { font-size: max(16px, 1rem) !important; }
 
@@ -189,16 +211,16 @@ body.face .rabble-askbox-input input { font-size: max(16px, 1rem) !important; }
   aspect-ratio: 1;
   padding: 5px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--cyan), var(--magenta));
-  box-shadow: 0 0 22px color-mix(in srgb, var(--cyan) 30%, transparent), 0 0 34px color-mix(in srgb, var(--magenta) 22%, transparent);
+  background: linear-gradient(135deg, var(--rabble-cyan), var(--rabble-magenta));
+  box-shadow: 0 0 22px color-mix(in srgb, var(--rabble-cyan) 30%, transparent), 0 0 34px color-mix(in srgb, var(--rabble-magenta) 22%, transparent);
 }
 .face-pocket-device img {
   display: block;
   width: 100%;
   height: 100%;
   border-radius: 50%;
-  background: var(--bg);
-  border: 4px solid var(--bg);
+  background: var(--rabble-bg);
+  border: 4px solid var(--rabble-bg);
   object-fit: cover;
 }
 
@@ -209,20 +231,20 @@ body.face .rabble-askbox-input input { font-size: max(16px, 1rem) !important; }
   padding: .55rem .7rem;
   border-radius: 10px;
   border: 1px solid transparent;
-  color: var(--text);
+  color: var(--rabble-text);
   text-decoration: none;
   transition: border-color .25s ease, background-color .25s ease;
 }
 .face-door:hover,
-.face-door:focus-visible { border-color: var(--border); background: color-mix(in srgb, var(--raised) 60%, transparent); }
-.face-door-name { font-family: var(--font-ui); font-weight: 600; letter-spacing: .04em; }
-.face-door-note { font-family: var(--font-mono); font-size: .72rem; color: var(--text-dim); overflow-wrap: anywhere; }
+.face-door:focus-visible { border-color: var(--rabble-border); background: color-mix(in srgb, var(--rabble-raised) 60%, transparent); }
+.face-door-name { font-family: var(--rabble-font-ui); font-weight: 600; letter-spacing: .04em; }
+.face-door-note { font-family: var(--rabble-font-mono); font-size: .72rem; color: var(--rabble-muted); overflow-wrap: anywhere; }
 .face-door-tag {
-  font-family: var(--font-mono);
+  font-family: var(--rabble-font-mono);
   font-size: .62rem;
   letter-spacing: .12em;
   text-transform: uppercase;
-  color: var(--yellow);
+  color: var(--rabble-yellow);
   margin-left: .4rem;
 }
 
@@ -232,10 +254,10 @@ body.face .rabble-askbox-input input { font-size: max(16px, 1rem) !important; }
   gap: 1.2rem;
 }
 .face-nav-btn {
-  font-family: var(--font-mono);
+  font-family: var(--rabble-font-mono);
   font-size: .72rem;
   letter-spacing: .14em;
-  color: var(--text-dim);
+  color: var(--rabble-muted);
   background: none;
   border: 0;
   padding: .3rem .1rem;
@@ -244,11 +266,12 @@ body.face .rabble-askbox-input input { font-size: max(16px, 1rem) !important; }
 }
 .face-nav-btn:hover,
 .face-nav-btn:focus-visible,
-.face-nav-btn[aria-current="true"] { color: var(--cyan); }
-.face-nav-btn.is-beckoning { color: var(--violet); text-shadow: 0 0 12px var(--violet); }
+.face-nav-btn[aria-current="true"] { color: var(--rabble-cyan); }
+.face-nav-btn.is-beckoning { color: var(--rabble-violet); text-shadow: 0 0 12px var(--rabble-violet); }
 
 @media (max-width: 560px) {
   .face-hide-narrow { display: none; }
+  .face-statusbar { grid-template-columns: 1fr auto; }   /* two zones left: brand, then account + presence pinned right */
   .face-voice-line { font-size: .9rem; }
 }
 
@@ -256,7 +279,7 @@ body.face .rabble-askbox-input input { font-size: max(16px, 1rem) !important; }
 @media (max-height: 500px) {
   .face-dock { gap: .3rem; padding-top: .4rem; }
   .face-sheet { gap: .45rem; padding: .6rem .9rem; }
-  .face-sheet-copy:not(.face-pocket-copy) { display: none; }
+  .face-sheet-copy:not(.face-pocket-copy):not(.face-gate-copy) { display: none; }
   .face-pocket-device { width: clamp(80px, 30vh, 120px); }
   .face-door { padding: .35rem .55rem; }
   .face-door-note { display: none; }
