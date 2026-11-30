@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/logo.svg" width="128" alt="RaBbLE-World">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-World/assets/logo.svg" width="128" alt="RaBbLE-World">
 </p>
 
 <h1 align="center">RaBbLE-World</h1>
@@ -7,9 +7,9 @@
 <p align="center">The portal and homepage of the Collective</p>
 
 <p align="center">
-  <img src="assets/badges/version.svg" alt="Version v0.1.1">
-  <img src="assets/badges/live.svg" alt="Live: joinrabble.world">
-  <img src="assets/badges/stack.svg" alt="Stack: HTML + JS">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/assets/badges/version-0.1.1.svg" alt="Version v0.1.1">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-World/assets/badges/live.svg" alt="Live: joinrabble.world">
+  <img src="https://raw.githubusercontent.com/RaBbLE-Collective/RaBbLE-Grimoire/main/RaBbLE-World/assets/badges/stack.svg" alt="Stack: HTML + JS">
 </p>
 
 <p align="center">
