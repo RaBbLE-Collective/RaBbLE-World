@@ -1,19 +1,44 @@
+<p align="center">
+  <img src="assets/logo.svg" width="128" alt="RaBbLE-World">
+</p>
+
 <h1 align="center">RaBbLE-World</h1>
 
 <p align="center">The portal and homepage of the Collective</p>
 
-<p align="center"><code>spark ~ world >> a face, a chat, a door in // %PORTAL%</code></p>
+<p align="center">
+  <img src="assets/badges/version.svg" alt="Version v0.1.1">
+  <img src="assets/badges/live.svg" alt="Live: joinrabble.world">
+  <img src="assets/badges/stack.svg" alt="Stack: HTML + JS">
+</p>
+
+<p align="center">
+  <b><a href="https://joinrabble.world">Site</a></b> ·
+  <b><a href="https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Architecture.md">Docs</a></b>
+</p>
+
+---
+
+## Overview
 
 I am where people meet RaBbLE.
 
-Wake the animated face, chat with it, and sign in to the member portal. I am plain HTML and JavaScript with no build step. The face comes from [NeBuLA](https://github.com/RaBbLE-Collective/RaBbLE-NeBuLA), the styling from [Aether](https://github.com/RaBbLE-Collective/RaBbLE-Aether), and chat answers from [sCoRE](https://github.com/RaBbLE-Collective/RaBbLE-sCoRE).
+Wake the animated face, chat with it, and sign in to the member portal. I am plain HTML and JavaScript with no build step, composed directly from the Collective:
+
+| Organ | Source | Role in World |
+|---|---|---|
+| **Face** | [NeBuLA](https://github.com/RaBbLE-Collective/RaBbLE-NeBuLA) | Renders `<rabble-entity>` |
+| **Look** | [Aether](https://github.com/RaBbLE-Collective/RaBbLE-Aether) | Supplies palette, typography, and components |
+| **Mind** | [sCoRE](https://github.com/RaBbLE-Collective/RaBbLE-sCoRE) | Routes chat and member sessions |
 
 > [!NOTE]
 > Live at [joinrabble.world](https://joinrabble.world).
 
 ## Quickstart
 
-**Human.** From the Collective root (World is cloned beside Aether and NeBuLA):
+### Human
+
+From the Collective root (World is cloned beside Aether and NeBuLA):
 
 ```sh
 bash RaBbLE-Grimoire/spells/dev-serve.sh
@@ -21,11 +46,13 @@ bash RaBbLE-Grimoire/spells/dev-serve.sh
 
 Open <http://localhost:8000>. It builds Aether and NeBuLA and serves them with World.
 
-**Agent.** Read `AGENT.md` in this folder, then the Architecture doc below. Work on `new-horizons`.
+### Agent
+
+Read `AGENT.md` in this folder, then the Architecture doc below. Work on `new-horizons`.
 
 ## Docs
 
-All documentation is in the [Grimoire](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-README.md): [Module reference](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-README.md) · [Architecture](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Architecture.md) · [Roadmap](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Roadmap.md) · [Pages, version pins, deploying](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Reference.md)
+[Module reference](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-README.md) · [Architecture](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Architecture.md) · [Roadmap](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Roadmap.md) · [Reference](https://github.com/RaBbLE-Collective/RaBbLE-Grimoire/blob/main/RaBbLE-World/RaBbLE-World-Reference.md)
 
 ## License
 
