@@ -36,19 +36,13 @@ Wake the animated face, chat with it, and sign in to the member portal. I am pla
 
 ## Quickstart
 
-### Human
-
 From the Collective root (World is cloned beside Aether and NeBuLA):
 
 ```sh
 bash RaBbLE-Grimoire/spells/dev-serve.sh
 ```
 
-Open <http://localhost:8000>. It builds Aether and NeBuLA and serves them with World.
-
-### Agent
-
-Read `AGENT.md` in this folder, then the Architecture doc below. Work on `new-horizons`.
+Open <http://localhost:8000>. It builds Aether and NeBuLA and serves them with World. Then read `AGENT.md` and the Architecture doc below. Work on `new-horizons`.
 
 ## Docs
 
