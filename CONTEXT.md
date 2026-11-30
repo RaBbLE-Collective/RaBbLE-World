@@ -18,7 +18,7 @@ Next, planned and not started: the portal page (`../RaBbLE-Grimoire/log/plans/Po
 
 ## How a page loads
 
-`RaBbLE-config.js` first: the one place URLs are decided. Then `RaBbLE-aether.js` (injects the stylesheet, shows a banner if it fails), then `RaBbLE-nebula-loader.js` where a page draws. Production pins the CDN releases (`v0.1.1-rc.1` on new-horizons, so dev.joinrabble.world; main keeps `v0.1.0` until the release); localhost uses the working trees through `dev-serve.sh`. There is no vendored copy.
+`RaBbLE-config.js` first: the one place URLs are decided. Then `RaBbLE-aether.js` (injects the stylesheet, shows a banner if it fails), then `RaBbLE-nebula-loader.js` where a page draws. Production pins the CDN releases (`v0.1.1-rc.1`, until the v0.1.1 bundles are published to the CDN); localhost uses the working trees through `dev-serve.sh`. There is no vendored copy.
 
 ## Rules of the house
 
