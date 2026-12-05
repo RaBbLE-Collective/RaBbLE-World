@@ -18,7 +18,7 @@
 | Aether | Design system + CDN-delivered CSS bundle | Active |
 | BaBbLE | High-entropy intake workspace — prototypes, ideation, sketches | Active |
 | ScRibLE | Mobile notes PWA (iPhone/iPad) | Defined — not started |
-| Chrysalis | Genesis archive — origin code Oct 2025 + OS reliquary branches | Genesis-archive |
+| Reliquary | The archive (was Chrysalis): origin code Oct 2025 + sealed OS branches | Genesis-archive |
 | Xperimental | Active sandbox — rablets, prototype members, experiments not yet emerged | Active (new) |
 | Memory (TBD) | Observation store, pattern extraction, retrieval | Concept — Echo 1 blocker |
 
